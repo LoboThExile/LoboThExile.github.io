@@ -1,0 +1,314 @@
+/* ==========================================================================
+   sections.css — Dream Skybridge Sections, Cards, Stack, Projects & Divider
+   ========================================================================== */
+
+/* 1. Mono Section Prefix Tags & Header Polish */
+.section-title::before {
+  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.76em;
+  font-weight: 500;
+  color: var(--accent, #7dd3fc);
+  letter-spacing: -0.01em;
+  opacity: 0.92;
+}
+
+#about .section-title::before {
+  content: '~/about ';
+}
+
+#stack .section-title::before {
+  content: '~/stack ';
+}
+
+#projects .section-title::before {
+  content: '~/projects ';
+}
+
+.section-badge {
+  background: var(--accent-soft, rgba(125, 211, 252, 0.14));
+  color: var(--accent, #7dd3fc);
+  border: 1px solid var(--border-control, rgba(160, 174, 214, 0.25));
+  box-shadow: 0 0 14px rgba(125, 211, 252, 0.14);
+}
+
+/* 2. Translucent Section Cards with 1px Gradient Border on Hover */
+.section-card {
+  position: relative;
+  background-color: var(--bg-card, rgba(20, 22, 40, 0.72));
+  border: 1px solid var(--border-subtle, rgba(160, 174, 214, 0.16));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px -14px rgba(4, 6, 18, 0.65);
+  transition:
+    border-color 0.28s var(--ease-smooth, ease),
+    box-shadow 0.32s var(--ease-smooth, ease),
+    transform 0.32s var(--ease-out-expo, ease);
+}
+
+.section-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--accent, #7dd3fc),
+    var(--accent-2, #c4b5fd)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-smooth, ease);
+}
+
+.section-card:hover::before {
+  opacity: 0.85;
+}
+
+.section-card:hover {
+  box-shadow:
+    0 18px 40px -14px rgba(4, 6, 18, 0.78),
+    var(--glow, 0 0 24px rgba(125, 211, 252, 0.16));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* 3. About Rows & Tech Chips */
+.about-row {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle, rgba(160, 174, 214, 0.16));
+  transition:
+    background-color 0.22s var(--ease-smooth, ease),
+    border-color 0.22s var(--ease-smooth, ease),
+    box-shadow 0.26s var(--ease-smooth, ease),
+    transform 0.28s var(--ease-spring, ease);
+}
+
+.about-row:hover {
+  background-color: rgba(125, 211, 252, 0.07);
+  border-color: var(--accent, #7dd3fc);
+  box-shadow: var(--glow, 0 0 18px rgba(125, 211, 252, 0.16));
+}
+
+.row-icon {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle, rgba(160, 174, 214, 0.14));
+  color: var(--accent, #7dd3fc);
+}
+
+.stack-label {
+  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace);
+}
+
+.tech-chip {
+  background-color: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-subtle, rgba(160, 174, 214, 0.18));
+  transition:
+    background-color 0.22s var(--ease-smooth, ease),
+    border-color 0.22s var(--ease-smooth, ease),
+    box-shadow 0.26s var(--ease-smooth, ease),
+    transform 0.28s var(--ease-spring, ease);
+}
+
+.tech-chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--accent, #7dd3fc);
+  box-shadow: 0 0 8px var(--accent, #7dd3fc);
+}
+
+.stack-group-secondary .tech-chip::before {
+  background-color: var(--accent-2, #c4b5fd);
+  box-shadow: 0 0 8px var(--accent-2, #c4b5fd);
+}
+
+.tech-chip:hover {
+  background-color: var(--accent-soft, rgba(125, 211, 252, 0.12));
+  border-color: var(--accent, #7dd3fc);
+  box-shadow: var(--glow, 0 0 18px rgba(125, 211, 252, 0.2));
+}
+
+/* 4. Project Cards */
+.projects-grid {
+  counter-reset: proj;
+}
+
+.project-item {
+  counter-increment: proj;
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle, rgba(160, 174, 214, 0.16));
+  transition:
+    border-color 0.24s var(--ease-smooth, ease),
+    background-color 0.24s var(--ease-smooth, ease),
+    box-shadow 0.28s var(--ease-smooth, ease),
+    transform 0.28s var(--ease-smooth, ease);
+}
+
+.project-item::before {
+  content: counter(proj, decimal-leading-zero);
+  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent, #7dd3fc);
+  opacity: 0.88;
+}
+
+.project-item:hover {
+  border-color: var(--accent, #7dd3fc);
+  background-color: rgba(125, 211, 252, 0.05);
+  box-shadow: var(--glow, 0 0 20px rgba(125, 211, 252, 0.14));
+}
+
+.project-link {
+  min-width: 44px;
+  min-height: 44px;
+  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace);
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-control, rgba(160, 174, 214, 0.28));
+  color: var(--text-primary, #eef0ff);
+}
+
+.project-link:hover {
+  background-color: var(--accent-soft, rgba(125, 211, 252, 0.18));
+  border-color: var(--accent, #7dd3fc);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(125, 211, 252, 0.22);
+}
+
+.project-tags {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0.55rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.project-tags li {
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-secondary, #b8c2db);
+  background-color: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border-subtle, rgba(160, 174, 214, 0.16));
+}
+
+/* 5. Glowing Bridge-Line Divider with Lantern Nodes */
+.divider-wrap,
+.wavy-divider {
+  position: relative;
+  width: 100%;
+  height: 24px;
+  padding-block: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.divider-wrap .wavy-svg,
+.wavy-divider svg {
+  display: none;
+}
+
+.divider-wrap::before,
+.wavy-divider::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent, #7dd3fc) 20%,
+    var(--accent-2, #c4b5fd) 50%,
+    var(--accent, #7dd3fc) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px rgba(125, 211, 252, 0.35);
+  opacity: 0.78;
+}
+
+.divider-wrap::after,
+.wavy-divider::after {
+  content: '';
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-2, #c4b5fd);
+  box-shadow:
+    0 0 10px var(--accent-2, #c4b5fd),
+    calc(-1 * min(140px, 24vw)) 0 0 -1px var(--accent, #7dd3fc),
+    calc(-1 * min(140px, 24vw)) 0 10px var(--accent, #7dd3fc),
+    min(140px, 24vw) 0 0 -1px var(--accent, #7dd3fc),
+    min(140px, 24vw) 0 10px var(--accent, #7dd3fc);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .divider-wrap.reveal-up::before,
+  .wavy-divider.reveal-up::before {
+    transform: translateY(-50%) scaleX(0.65);
+    transition: transform 0.8s var(--ease-out-expo, ease);
+  }
+
+  .intro-stage-3 .divider-wrap.reveal-up::before,
+  .intro-stage-3 .wavy-divider.reveal-up::before,
+  .divider-wrap.reveal-up.is-in::before,
+  .wavy-divider.reveal-up.is-in::before {
+    transform: translateY(-50%) scaleX(1);
+  }
+
+  .divider-wrap::after,
+  .wavy-divider::after {
+    animation: bridge-lantern-pulse 4s var(--ease-sine, ease-in-out) infinite alternate;
+  }
+}
+
+@keyframes bridge-lantern-pulse {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Forced Colors Mode */
+@media (forced-colors: active) {
+  .section-card::before {
+    display: none;
+  }
+
+  .divider-wrap::before,
+  .wavy-divider::before {
+    background: CanvasText;
+    box-shadow: none;
+  }
+
+  .divider-wrap::after,
+  .wavy-divider::after {
+    background-color: CanvasText;
+    box-shadow: none;
+  }
+}
