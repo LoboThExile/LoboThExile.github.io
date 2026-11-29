@@ -5,21 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0e1116">
-  <title>lobothexile - About Me</title>
-  <meta name="description" content="Heya! I'm lobothexile. Student dev, mostly backend, IoT & hardware tinkering.">
+  <title>its me its lobo - lobothexile</title>
+  <meta name="description" content="its me its lobo. Student dev, mostly backend, IoT & hardware tinkering.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23181a1f'/%3E%3Cpath d='M18 46V18h6v22h12v6H18Zm20 0 6-10-5-9h6l3 5 3-5h6l-5 9 6 10h-6l-4-6-4 6h-6Z' fill='%23f8fafc'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('intro-anim');
+    }
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#about">Skip to content</a>
 
   <main class="page">
-    <!-- Hero Card -->
-    <section class="card hero-card reveal" aria-labelledby="hero-name">
-      <!-- Monochrome organic blob & gear accents -->
+    <!-- Stage 1 & 2: Choreographed Hero Title -->
+    <header class="hero-intro-header">
+      <h1 id="hero-title" class="hero-title">its me its lobo</h1>
+    </header>
+
+    <!-- Stage 3: Bottom-Up Staggered Content -->
+    <section class="card hero-card reveal-up" style="--stagger: 0;" aria-labelledby="hero-handle">
       <div class="hero-decor" aria-hidden="true">
         <svg class="decor-blob-top" viewBox="0 0 220 200" fill="none">
           <path d="M168.5 12.4C198.2 26.8 214.7 64.1 206.3 97.6C197.9 131.1 164.6 160.8 128.4 173.2C92.2 185.6 53.1 180.7 28.5 156.9C3.9 133.1 -6.2 90.4 7.4 56.2C21 22 58.3 -3.7 95.8 -4.8C133.3 -5.9 138.8 -2 168.5 12.4Z" fill="currentColor"/>
@@ -33,7 +42,6 @@
       </div>
 
       <div class="hero-content">
-        <!-- Scalloped / gear avatar frame -->
         <div class="avatar-wrap">
           <svg class="avatar-scallop" viewBox="0 0 200 200" aria-hidden="true">
             <g fill="currentColor">
@@ -51,28 +59,22 @@
               <circle cx="57" cy="25.5" r="16"/>
             </g>
           </svg>
-          <!-- TODO: Replace with custom avatar image (e.g. assets/avatar.png) if desired -->
-          <div class="avatar-inner" role="img" aria-label="lobothexile geometric avatar placeholder">
-            <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
-              <defs>
-                <radialGradient id="avatarBg" cx="50%" cy="35%" r="70%">
-                  <stop offset="0%" stop-color="#3b82f6"/>
-                  <stop offset="100%" stop-color="#1d4ed8"/>
-                </radialGradient>
-              </defs>
-              <circle cx="60" cy="60" r="60" fill="url(#avatarBg)"/>
-              <circle cx="60" cy="46" r="19" fill="#0f172a" opacity="0.25"/>
-              <path d="M35 84V36h10v39h22v9H35Zm35 0 11-18-10-16h11l5 9 5-9h11L83 66l11 18H83l-6-10-6 10H70Z" fill="#f8fafc"/>
-            </svg>
+          <div class="avatar-inner">
+            <img
+              src="https://avatars.githubusercontent.com/u/66862740?v=4"
+              alt="lobothexile avatar"
+              width="136"
+              height="136"
+              loading="eager"
+              decoding="async"
+            >
           </div>
         </div>
 
         <div class="hero-text">
           <p class="hero-greeting">Heya! I'm</p>
-          <h1 id="hero-name" class="hero-name">lobothexile</h1>
-          <p class="hero-tagline">
-            <span id="typewriter-text" data-full-text="I code, build, and create">I code, build, and create</span><span class="typewriter-cursor" aria-hidden="true">|</span>
-          </p>
+          <h2 id="hero-handle" class="hero-handle">lobothexile</h2>
+          <p class="hero-tagline">the guy that scripts (badly). I code, build, and create stuff.</p>
 
           <ul class="pill-row" aria-label="Profile quick facts">
             <li class="meta-pill">
@@ -98,24 +100,22 @@
       </div>
     </section>
 
-    <!-- Social / Links Bar -->
-    <section class="card social-card reveal" aria-label="Social links">
-      <div class="social-actions">
-        <button type="button" class="social-btn" id="discord-btn" data-handle="lobothexile">
+    <!-- Social Links Bar -->
+    <section class="card social-card reveal-up" style="--stagger: 1;" aria-label="Social links">
+      <nav class="social-actions" aria-label="External profiles">
+        <a class="social-btn" href="https://discord.com/users/690499153775558719" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M20.3 4.4A19.7 19.7 0 0 0 15.4 3l-.7 1.4a18.2 18.2 0 0 0-5.4 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.2 13.5.2 18a19.9 19.9 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-.9l.5-.4a14 14 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9l1.3 2.1a19.9 19.9 0 0 0 6-3c.5-5.2-.8-9.7-3.5-13.6ZM8.3 15.2c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm7.4 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/>
           </svg>
           <span>Discord</span>
-        </button>
+        </a>
 
-        <!-- TODO: Replace with verified YouTube channel URL when ready -->
-        <button type="button" class="social-btn" id="youtube-btn">
+        <a class="social-btn" href="https://www.youtube.com/@lobothexile" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.5 3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1c.3-1.5.4-3 .4-4.5s-.1-3-.4-4.5ZM9.7 15V9l5.3 3-5.3 3Z"/>
           </svg>
           <span>YouTube</span>
-          <span class="soon-tag">Soon</span>
-        </button>
+        </a>
 
         <a class="social-btn" href="https://github.com/LoboThExile" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -123,12 +123,18 @@
           </svg>
           <span>GitHub</span>
         </a>
-      </div>
-      <p id="social-status" class="social-status" role="status" aria-live="polite"></p>
+
+        <a class="social-btn" href="https://guns.lol/lobothexile" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.2 4.2l-2.1 2.1a3 3 0 0 1-4.2 0 1 1 0 1 1 1.4-1.4 1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0-1.4-1.4L12 13.4a1 1 0 0 1-1.4 0Zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.2-4.2l2.1-2.1a3 3 0 0 1 4.2 0 1 1 0 1 1-1.4 1.4 1 1 0 0 0-1.4 0l-2.1 2.1a1 1 0 1 0 1.4 1.4l3.5-3.5a1 1 0 0 1 1.4 0Z"/>
+          </svg>
+          <span>guns.lol</span>
+        </a>
+      </nav>
     </section>
 
     <!-- About Me Card -->
-    <section id="about" class="card section-card reveal" aria-labelledby="about-heading">
+    <section id="about" class="card section-card reveal-up" style="--stagger: 2;" aria-labelledby="about-heading">
       <div class="section-header">
         <span class="scallop-badge" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor">
@@ -167,14 +173,14 @@
     </section>
 
     <!-- Wavy Divider -->
-    <div class="wavy-divider reveal" aria-hidden="true">
+    <div class="wavy-divider reveal-up" style="--stagger: 3;" aria-hidden="true">
       <svg viewBox="0 0 800 32" preserveAspectRatio="none" fill="none">
         <path class="wavy-path" d="M0 16 Q 20 2, 40 16 T 80 16 T 120 16 T 160 16 T 200 16 T 240 16 T 280 16 T 320 16 T 360 16 T 400 16 T 440 16 T 480 16 T 520 16 T 560 16 T 600 16 T 640 16 T 680 16 T 720 16 T 760 16 T 800 16" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
       </svg>
     </div>
 
     <!-- Tech Stack Card -->
-    <section id="stack" class="card section-card reveal" aria-labelledby="stack-heading">
+    <section id="stack" class="card section-card reveal-up" style="--stagger: 4;" aria-labelledby="stack-heading">
       <div class="section-header">
         <span class="scallop-badge" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor">
@@ -215,18 +221,27 @@
       </div>
 
       <div class="stack-group stack-group-secondary">
-        <h3 class="stack-label">TOOLS &amp; ENGINES</h3>
+        <h3 class="stack-label">TOOLS</h3>
         <ul class="chip-grid">
-          <li class="tech-chip"><span>Godot / GDScript</span></li>
-          <li class="tech-chip"><span>Arduino</span></li>
-          <li class="tech-chip"><span>Java</span></li>
-          <li class="tech-chip"><span>Linux</span></li>
+          <li class="tech-chip"><span>Roblox Studio</span></li>
+          <li class="tech-chip"><span>Git</span></li>
+          <li class="tech-chip"><span>GitHub</span></li>
+          <li class="tech-chip"><span>Blender</span></li>
+          <li class="tech-chip"><span>Docker</span></li>
+        </ul>
+      </div>
+
+      <div class="stack-group stack-group-secondary">
+        <h3 class="stack-label">OPERATING SYSTEM</h3>
+        <ul class="chip-grid">
+          <li class="tech-chip"><span>Windows 11</span></li>
+          <li class="tech-chip"><span>Arch Linux (btw)</span></li>
         </ul>
       </div>
     </section>
 
-    <!-- Compact Projects Card -->
-    <section id="projects" class="card section-card reveal" aria-labelledby="projects-heading">
+    <!-- Projects Card -->
+    <section id="projects" class="card section-card reveal-up" style="--stagger: 5;" aria-labelledby="projects-heading">
       <div class="section-header">
         <span class="scallop-badge" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor">
@@ -239,45 +254,48 @@
       <div class="projects-grid">
         <article class="project-item">
           <div class="project-top">
-            <h3 class="project-title">Pointmatch</h3>
-            <a class="project-link" href="https://github.com/LoboThExile/Pointmatch" target="_blank" rel="noopener noreferrer">Repo</a>
-          </div>
-          <p class="project-desc">Competitive Minecraft gameplay engine written as a native datapack with round scoring and match state machines.</p>
-          <p class="project-tags">McFunction · NBT · Game Logic</p>
-        </article>
-
-        <article class="project-item">
-          <div class="project-top">
             <h3 class="project-title">SecurityAlarmArduino</h3>
             <a class="project-link" href="https://github.com/LoboThExile/SecurityAlarmArduino" target="_blank" rel="noopener noreferrer">Repo</a>
           </div>
-          <p class="project-desc">Hardware perimeter defense system using Arduino, laser tripwires, and photoresistors to trigger active alerts.</p>
+          <p class="project-desc">A Security Alarm using an arduino by using lasers to shine light towards a PhotoResistor. (For PBL)</p>
           <p class="project-tags">C++ · Arduino · IoT</p>
         </article>
 
         <article class="project-item">
           <div class="project-top">
-            <h3 class="project-title">CodeWorkers</h3>
-            <span class="project-status">Private collab</span>
+            <h3 class="project-title">The-Wild-Hunt</h3>
+            <a class="project-link" href="https://github.com/LoboThExile/The-Wild-Hunt" target="_blank" rel="noopener noreferrer">Repo</a>
           </div>
-          <p class="project-desc">Retro tactical cyber-workstation simulation and 32-bit RISC-V Linux micro-VM sandbox built in Godot.</p>
-          <p class="project-tags">Godot · GDScript · RISC-V</p>
+          <p class="project-desc">An All vs one PvP minigame. One player becomes the Prey, everyone else are Hunters.</p>
+          <p class="project-tags">McFunction · PvP</p>
         </article>
 
         <article class="project-item">
           <div class="project-top">
-            <h3 class="project-title">Die-Of-Death-Mod</h3>
-            <a class="project-link" href="https://github.com/LoboThExile/Die-Of-Death-Mod" target="_blank" rel="noopener noreferrer">Repo</a>
+            <h3 class="project-title">Pointmatch</h3>
+            <a class="project-link" href="https://github.com/LoboThExile/Pointmatch" target="_blank" rel="noopener noreferrer">Repo</a>
           </div>
-          <p class="project-desc">Custom gameplay modification introducing death mechanics, combat modifiers, and entity event listeners.</p>
-          <p class="project-tags">Java · Modding</p>
+          <p class="project-desc">A Minecraft Datapack: 1v1, with shop.</p>
+          <p class="project-tags">McFunction · Datapack</p>
+        </article>
+
+        <article class="project-item">
+          <div class="project-top">
+            <h3 class="project-title">SemestraEnterprise</h3>
+            <a class="project-link" href="https://github.com/LoboThExile/SemestraEnterprise" target="_blank" rel="noopener noreferrer">Repo</a>
+          </div>
+          <p class="project-desc">Web project repository under SemestraEnterprise.</p>
+          <p class="project-tags">Web · GitHub</p>
         </article>
       </div>
     </section>
 
-    <footer class="site-footer">
+    <footer class="site-footer reveal-up" style="--stagger: 6;">
       <span>lobothexile · 752575.xyz</span>
-      <a class="back-top" href="#top">Back to top</a>
+      <div class="footer-links">
+        <a class="footer-link" href="https://github.com/LoboThExile?tab=repositories" target="_blank" rel="noopener noreferrer">All repos</a>
+        <a class="footer-link" href="#top">Back to top</a>
+      </div>
     </footer>
   </main>
 
