@@ -439,17 +439,7 @@ body {
   flex-shrink: 0;
 }
 
-.social-btn:hover {
-  background-color: var(--bg-pill);
-  border-color: var(--accent-bright);
-  box-shadow: 1px 1px 0 var(--accent);
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .social-btn:hover {
-    transform: translate(2px, 2px);
-  }
-
   .social-btn:active {
     transform: translate(3px, 3px);
     box-shadow: none;
@@ -532,7 +522,7 @@ body {
   display: grid;
   place-items: center;
   color: var(--ink);
-  background-color: var(--accent-2);
+  background-color: var(--accent);
   border: 2px solid var(--border-subtle);
   border-radius: 10px;
   box-shadow: 2px 2px 0 var(--ink);
@@ -572,6 +562,11 @@ body {
   box-shadow: 3px 3px 0 var(--ink);
   color: var(--text-primary);
   font-weight: 500;
+  transition:
+    background-color 0.16s var(--ease-smooth),
+    border-color 0.16s var(--ease-smooth),
+    box-shadow 0.16s var(--ease-smooth),
+    transform 0.16s var(--ease-smooth);
 }
 
 .row-icon,
@@ -643,18 +638,6 @@ body {
   flex-shrink: 0;
 }
 
-.tech-chip:hover {
-  background-color: var(--bg-pill);
-  border-color: var(--accent-bright);
-  box-shadow: 1px 1px 0 var(--accent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .tech-chip:hover {
-    transform: translate(2px, 2px);
-  }
-}
-
 /* Projects Grid */
 .projects-grid {
   display: grid;
@@ -682,18 +665,6 @@ body {
     background-color 0.16s var(--ease-smooth),
     box-shadow 0.16s var(--ease-smooth),
     transform 0.16s var(--ease-smooth);
-}
-
-.project-item:hover:not(:has(.project-link:hover)) {
-  border-color: var(--accent-bright);
-  background-color: var(--bg-pill);
-  box-shadow: 1px 1px 0 var(--accent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .project-item:hover:not(:has(.project-link:hover)) {
-    transform: translate(2px, 2px);
-  }
 }
 
 .project-top {
@@ -737,15 +708,29 @@ body {
     transform 0.16s var(--ease-smooth);
 }
 
-.project-link:hover {
+.project-link:hover,
+.contact-inline-link:hover {
+  color: var(--accent-bright);
+}
+
+.tech-chip:hover,
+.about-row:hover:not(:has(.contact-inline-link:hover)),
+.project-item:hover:not(:has(.project-link:hover)),
+.social-btn:hover,
+.project-link:hover,
+.contact-inline-link:hover {
   background-color: var(--bg-pill);
   border-color: var(--accent-bright);
-  color: var(--accent-bright);
   box-shadow: 1px 1px 0 var(--accent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .project-link:hover {
+  .tech-chip:hover,
+  .about-row:hover:not(:has(.contact-inline-link:hover)),
+  .project-item:hover:not(:has(.project-link:hover)),
+  .social-btn:hover,
+  .project-link:hover,
+  .contact-inline-link:hover {
     transform: translate(2px, 2px);
   }
 }
