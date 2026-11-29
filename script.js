@@ -7,34 +7,77 @@
     return;
   }
 
-  const heroTitle = document.getElementById('hero-title');
-  if (heroTitle) {
-    const rect = heroTitle.getBoundingClientRect();
+  const heroIdentity = document.getElementById('hero-identity');
+  if (heroIdentity) {
+    const rect = heroIdentity.getBoundingClientRect();
     const dx = Math.round(window.innerWidth / 2 - (rect.left + rect.width / 2));
     const dy = Math.round(window.innerHeight / 2 - (rect.top + rect.height / 2));
     root.style.setProperty('--intro-dx', `${dx}px`);
     root.style.setProperty('--intro-dy', `${Math.max(0, dy)}px`);
   }
 
+  const typewriterEl = document.getElementById('typewriter-text');
+  const fullTagline = typewriterEl ? (typewriterEl.dataset.fullText || typewriterEl.textContent || '') : '';
+  if (typewriterEl) {
+    typewriterEl.textContent = '';
+  }
+
+  function startTypewriter() {
+    if (!typewriterEl || !fullTagline) return;
+    let idx = 0;
+    const step = () => {
+      if (idx < fullTagline.length) {
+        idx += 1;
+        typewriterEl.textContent = fullTagline.slice(0, idx);
+        window.setTimeout(step, 34);
+      }
+    };
+    step();
+  }
+
+  function observeStaggerItems() {
+    const items = document.querySelectorAll('.stagger-item');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('is-in'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.05 }
+    );
+
+    items.forEach((el) => observer.observe(el));
+  }
+
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
-      // Stage 1: Fade in centered
+      // Stage 1: Avatar + "its me its lobo" fade & scale in dead-center
       root.classList.add('intro-stage-1');
 
-      // Stage 2: Smoothly glide into hero header beside avatar
+      // Stage 2: Lockup glides smoothly to top-left hero position
       window.setTimeout(() => {
         root.classList.add('intro-stage-2');
-      }, 700);
+      }, 720);
 
-      // Stage 3: Bottom-up staggered reveal of avatar, bio, stack, and projects
+      // Stage 3: Card surface, bio, typewriter, wavy divider, stack, and projects reveal bottom-up
       window.setTimeout(() => {
         root.classList.add('intro-stage-3');
-      }, 1050);
+        startTypewriter();
+        observeStaggerItems();
+      }, 1080);
 
       // Release will-change after choreography settles
       window.setTimeout(() => {
         root.classList.add('intro-done');
-      }, 2000);
+      }, 2200);
     });
   });
 })();
