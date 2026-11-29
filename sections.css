@@ -2,7 +2,7 @@
    sections.css — Sticker Sheet Sections, Cards, Stack, Projects & Divider
    ========================================================================== */
 
-/* 1. Card Radius Variety & Subtle Sticker Rotation */
+/* 1. Card Radius Variety */
 #about {
   border-radius: 14px;
 }
@@ -15,50 +15,30 @@
   border-radius: 16px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  #about {
-    rotate: -1.1deg;
-  }
-
-  #stack {
-    rotate: 1deg;
-  }
-}
-
-/* 2. Section Cards (Solid Sticker Surface + Physical Press on Hover) */
+/* 2. Section Cards (Solid Sticker Surface, Static on Hover) */
 .section-card {
   position: relative;
   background-color: var(--bg-card);
-  border: 2px solid var(--border-sticker);
+  border: 2px solid var(--border-subtle);
   box-shadow: 4px 4px 0 var(--ink);
-  transition:
-    border-color 0.16s var(--ease-smooth, ease),
-    box-shadow 0.16s var(--ease-smooth, ease),
-    transform 0.16s var(--ease-smooth, ease);
-}
-
-.section-card:hover {
-  border-color: var(--accent-2);
-  box-shadow: 2px 2px 0 var(--ink);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .section-card:hover {
-    transform: translate(2px, 2px);
-  }
 }
 
 .section-badge {
-  background-color: var(--accent);
-  color: var(--text-on-accent);
-  border: 2px solid var(--border-sticker);
+  background-color: var(--accent-2);
+  color: var(--ink);
+  border: 2px solid var(--border-subtle);
   box-shadow: 2px 2px 0 var(--ink);
 }
 
 /* 3. About Rows, Inline Contact Slot & Tech Chips */
 .about-row-contact {
+  justify-content: flex-start;
   flex-wrap: wrap;
-  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.about-row-contact > span:not(.about-icon) {
+  min-width: 0;
 }
 
 .contact-inline-link {
@@ -70,7 +50,7 @@
   padding: 0.35rem 0.85rem;
   border-radius: 8px;
   background-color: var(--bg-pill);
-  border: 2px solid var(--border-sticker);
+  border: 2px solid var(--border-control);
   box-shadow: 3px 3px 0 var(--ink);
   color: var(--text-primary);
   font-weight: 600;
@@ -84,10 +64,10 @@
 }
 
 .contact-inline-link:hover {
-  background-color: var(--bg-pill-hover);
-  border-color: var(--accent-2);
-  color: var(--accent-2);
-  box-shadow: 1px 1px 0 var(--ink);
+  background-color: var(--bg-pill);
+  border-color: var(--accent-bright);
+  color: var(--accent-bright);
+  box-shadow: 1px 1px 0 var(--accent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -105,13 +85,8 @@
   padding: 1.15rem;
   border-radius: var(--radius-row);
   background-color: var(--bg-surface);
-  border: 2px solid var(--border-sticker);
+  border: 2px solid var(--border-subtle);
   box-shadow: 3px 3px 0 var(--ink);
-  transition:
-    border-color 0.16s var(--ease-smooth, ease),
-    background-color 0.16s var(--ease-smooth, ease),
-    box-shadow 0.16s var(--ease-smooth, ease),
-    transform 0.16s var(--ease-smooth, ease);
 }
 
 @media (min-width: 720px) {
@@ -119,18 +94,6 @@
     grid-template-columns: minmax(260px, 1.05fr) minmax(0, 1.2fr);
     align-items: center;
     gap: 1.35rem;
-  }
-}
-
-.project-featured:hover {
-  border-color: var(--accent-2);
-  background-color: var(--bg-pill);
-  box-shadow: 1px 1px 0 var(--ink);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .project-featured:hover {
-    transform: translate(2px, 2px);
   }
 }
 
@@ -166,9 +129,9 @@
   align-self: flex-start;
   padding: 0.22rem 0.6rem;
   border-radius: 6px;
-  background-color: var(--accent);
-  color: var(--text-on-accent);
-  border: 2px solid var(--border-sticker);
+  background-color: var(--accent-2);
+  color: var(--ink);
+  border: 2px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
@@ -194,8 +157,8 @@
   color: var(--text-secondary);
 }
 
-.project-item:hover::before {
-  color: var(--accent-2);
+.project-item:hover:not(:has(.project-link:hover))::before {
+  color: var(--accent-bright);
 }
 
 .project-tags {
@@ -214,9 +177,9 @@
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--text-secondary);
+  color: var(--accent-2);
   background-color: var(--bg-pill);
-  border: 2px solid var(--border-sticker);
+  border: 1px solid var(--accent-2);
 }
 
 /* 5. Forced Colors Mode */
