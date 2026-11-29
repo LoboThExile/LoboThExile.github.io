@@ -10,7 +10,9 @@
   const heroTitle = document.getElementById('hero-title');
   if (heroTitle) {
     const rect = heroTitle.getBoundingClientRect();
+    const dx = Math.round(window.innerWidth / 2 - (rect.left + rect.width / 2));
     const dy = Math.round(window.innerHeight / 2 - (rect.top + rect.height / 2));
+    root.style.setProperty('--intro-dx', `${dx}px`);
     root.style.setProperty('--intro-dy', `${Math.max(0, dy)}px`);
   }
 
@@ -19,17 +21,17 @@
       // Stage 1: Fade in centered
       root.classList.add('intro-stage-1');
 
-      // Stage 2: Smoothly glide up to top hero position
+      // Stage 2: Smoothly glide into hero header beside avatar
       window.setTimeout(() => {
         root.classList.add('intro-stage-2');
       }, 700);
 
-      // Stage 3: Bottom-up staggered reveal of profile, stack, and projects
+      // Stage 3: Bottom-up staggered reveal of avatar, bio, stack, and projects
       window.setTimeout(() => {
         root.classList.add('intro-stage-3');
       }, 1050);
 
-      // Clean up will-change after choreography settles
+      // Release will-change after choreography settles
       window.setTimeout(() => {
         root.classList.add('intro-done');
       }, 2000);
