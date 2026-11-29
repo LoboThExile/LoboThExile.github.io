@@ -17,12 +17,15 @@
   <meta name="twitter:title" content="whoami · lobothexile">
   <meta name="twitter:description" content="its me its lobo. Student dev, mostly backend, IoT & hardware tinkering.">
   <meta name="twitter:image" content="https://whoami.752575.xyz/og.png">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23121830'/%3E%3Cpath d='M18 46V18h6v22h12v6H18Zm20 0 6-10-5-9h6l3 5 3-5h6l-5 9 6 10h-6l-4-6-4 6h-6Z' fill='%23eef2ff'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/outfit-800.woff2" crossorigin>
   <script>
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var introSeen = false;
+    try {
+      introSeen = sessionStorage.getItem('whoami_intro_seen') === '1';
+    } catch (e) {}
+    if (!introSeen && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('intro-anim');
       window.setTimeout(function () {
         if (!document.documentElement.classList.contains('intro-stage-3')) {
@@ -63,9 +66,9 @@
         <div class="hero-meta reveal-up" style="--stagger: 0;">
           <p class="hero-handle">
             Heya! I'm <strong>lobothexile</strong> · the guy that scripts (badly).
-            <span class="tagline-wrap">
+            <span class="tagline-wrap" aria-label="I code, build, and create stuff.">
               <span class="tagline-sizer" aria-hidden="true">I code, build, and create stuff.</span>
-              <span class="tagline-live"><span id="typewriter-text" data-full-text="I code, build, and create stuff.">I code, build, and create stuff.</span><span class="typewriter-cursor" aria-hidden="true">|</span></span>
+              <span class="tagline-live" aria-hidden="true"><span id="typewriter-text" data-full-text="I code, build, and create stuff.">I code, build, and create stuff.</span><span class="typewriter-cursor" aria-hidden="true">|</span></span>
             </span>
           </p>
 
@@ -252,8 +255,8 @@
         <h2 id="projects-heading" class="section-title">Projects</h2>
       </div>
 
-      <!-- TODO: Featured Roblox skybridge game — replace placeholder screenshot/GIF and description -->
-      <article class="project-featured reveal-up" style="--stagger: 4;">
+      <!-- REMOVE hidden once screenshot + description are real -->
+      <article class="project-featured reveal-up" style="--stagger: 4;" hidden>
         <div class="project-featured-media" role="img" aria-label="Roblox skybridge game screenshot placeholder">
           <span class="media-placeholder-label">TODO: /skybridge-preview.gif (16:9)</span>
         </div>
@@ -303,7 +306,7 @@
             <a class="project-link" href="https://github.com/LoboThExile/SemestraEnterprise" target="_blank" rel="noopener noreferrer" aria-label="SemestraEnterprise repository">Repo</a>
           </div>
           <!-- TODO: Write real description for SemestraEnterprise -->
-          <p class="project-desc">Web project repository under SemestraEnterprise.</p>
+          <p class="project-desc">Web project.</p>
           <ul class="project-tags"><li>Web</li><li>GitHub</li></ul>
         </article>
       </div>

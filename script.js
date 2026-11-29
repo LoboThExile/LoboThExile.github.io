@@ -77,6 +77,9 @@
       // Release will-change after choreography settles
       window.setTimeout(() => {
         root.classList.add('intro-done');
+        try {
+          sessionStorage.setItem('whoami_intro_seen', '1');
+        } catch (e) {}
       }, 2200);
     });
   });
