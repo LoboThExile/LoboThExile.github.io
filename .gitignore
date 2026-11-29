@@ -5,6 +5,22 @@
 !.gitignore
 !.gitattributes
 
+# Keep site files
+!CNAME
+!README.md
+!index.html
+!styles.css
+!sections.css
+!script.js
+!avatar.webp
+!avatar.png
+!favicon.ico
+!robots.txt
+!fonts/
+!fonts/**
+!assets/
+!assets/**
+
 # Allow 'project' folder
 !project/
 

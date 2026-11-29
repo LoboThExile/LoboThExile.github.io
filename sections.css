@@ -1,0 +1,183 @@
+/* ==========================================================================
+   sections.css — Sticker Sheet Sections, Cards, Stack, Projects & Divider
+   ========================================================================== */
+
+/* 1. Card Radius Variety */
+#about {
+  border-radius: 14px;
+}
+
+#stack {
+  border-radius: 20px;
+}
+
+#projects {
+  border-radius: 16px;
+}
+
+/* 2. Section Cards (Solid Sticker Surface, Static on Hover) */
+.section-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-subtle);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.section-badge {
+  background-color: var(--accent);
+  color: var(--ink);
+  border: 2px solid var(--border-subtle);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* 3. About Rows, Inline Contact Slot & Tech Chips */
+.about-row-contact {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.about-row-contact > span:not(.about-icon) {
+  min-width: 0;
+}
+
+.contact-inline-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 8px;
+  background-color: var(--bg-pill);
+  border: 2px solid var(--border-control);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.16s var(--ease-smooth, ease),
+    border-color 0.16s var(--ease-smooth, ease),
+    color 0.16s var(--ease-smooth, ease),
+    box-shadow 0.16s var(--ease-smooth, ease),
+    transform 0.16s var(--ease-smooth, ease);
+}
+
+/* 4. Project Cards & Featured Project Slot */
+.project-featured {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1.15rem;
+  border-radius: var(--radius-row);
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-subtle);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+@media (min-width: 720px) {
+  .project-featured {
+    grid-template-columns: minmax(260px, 1.05fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 1.35rem;
+  }
+}
+
+.project-featured-media {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: 10px;
+  background-color: var(--bg-pill);
+  border: 2px dashed var(--border-sticker);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--text-secondary);
+}
+
+.project-featured-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-featured-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.featured-tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  background-color: var(--accent-2);
+  color: var(--ink);
+  border: 2px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.projects-grid {
+  counter-reset: proj;
+}
+
+.project-item {
+  counter-increment: proj;
+  position: relative;
+}
+
+.project-item::before {
+  content: counter(proj, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.project-item:hover:not(:has(.project-link:hover))::before {
+  color: var(--accent-bright);
+}
+
+.project-tags {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0.55rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.project-tags li {
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  background-color: var(--bg-pill);
+  border: 1px solid var(--border-control);
+}
+
+/* 5. Forced Colors Mode */
+@media (forced-colors: active) {
+  .wavy-path {
+    stroke: CanvasText;
+  }
+
+  .featured-tag {
+    border: 2px solid CanvasText;
+    color: CanvasText;
+    background-color: Canvas;
+  }
+}
