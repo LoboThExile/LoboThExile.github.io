@@ -22,10 +22,15 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/outfit-800.woff2" crossorigin>
   <script>
     var introSeen = false;
+    var fromRoot = /(?:^|[?&])from=root(?:&|$)/.test(window.location.search);
+    if (fromRoot && window.history && window.history.replaceState) {
+      var cleanUrl = window.location.pathname + window.location.hash;
+      window.history.replaceState(null, '', cleanUrl || '/');
+    }
     try {
       introSeen = sessionStorage.getItem('whoami_intro_seen') === '1';
     } catch (e) {}
-    if (!introSeen && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if ((fromRoot || !introSeen) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('intro-anim');
       window.setTimeout(function () {
         if (!document.documentElement.classList.contains('intro-stage-3')) {
