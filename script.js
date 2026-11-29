@@ -77,14 +77,18 @@
           window.setTimeout(startTypewriter, 500);
           return;
         }
-        const waitForHalfOpacity = () => {
-          if (parseFloat(getComputedStyle(heroMeta).opacity) >= 0.5) {
-            window.setTimeout(startTypewriter, 500);
-          } else {
-            requestAnimationFrame(waitForHalfOpacity);
-          }
+        let started = false;
+        const triggerTypewriter = () => {
+          if (started) return;
+          started = true;
+          window.setTimeout(startTypewriter, 500);
         };
-        requestAnimationFrame(waitForHalfOpacity);
+        heroMeta.addEventListener('transitionend', (e) => {
+          if (e.target === heroMeta && e.propertyName === 'opacity') {
+            triggerTypewriter();
+          }
+        });
+        window.setTimeout(triggerTypewriter, 750);
       }, 1080);
 
       // Release will-change after choreography settles
