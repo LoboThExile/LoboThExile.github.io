@@ -16,6 +16,9 @@
 !avatar.png
 !favicon.ico
 !robots.txt
+!wrangler.jsonc
+!.assetsignore
+!_headers
 !fonts/
 !fonts/**
 !assets/
