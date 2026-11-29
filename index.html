@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0e1116">
+  <meta name="theme-color" content="#07080f">
   <title>its me its lobo - lobothexile</title>
   <meta name="description" content="its me its lobo. Student dev, mostly backend, IoT & hardware tinkering.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23181a1f'/%3E%3Cpath d='M18 46V18h6v22h12v6H18Zm20 0 6-10-5-9h6l3 5 3-5h6l-5 9 6 10h-6l-4-6-4 6h-6Z' fill='%23f8fafc'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230d1024'/%3E%3Cpath d='M18 46V18h6v22h12v6H18Zm20 0 6-10-5-9h6l3 5 3-5h6l-5 9 6 10h-6l-4-6-4 6h-6Z' fill='%23eef0ff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('intro-anim');
@@ -21,9 +21,12 @@
       }, 4000);
     }
   </script>
+  <link rel="stylesheet" href="sky.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sections.css">
 </head>
 <body id="top">
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
   <a class="skip-link" href="#about">Skip to content</a>
 
   <main class="page">
@@ -244,7 +247,7 @@
             <a class="project-link" href="https://github.com/LoboThExile/SecurityAlarmArduino" target="_blank" rel="noopener noreferrer">Repo</a>
           </div>
           <p class="project-desc">A Security Alarm using an arduino by using lasers to shine light towards a PhotoResistor. (For PBL)</p>
-          <p class="project-tags">C++ · Arduino · IoT</p>
+          <ul class="project-tags"><li>C++</li><li>Arduino</li><li>IoT</li></ul>
         </article>
 
         <article class="project-item stagger-item" style="--item-i: 1;">
@@ -253,7 +256,7 @@
             <a class="project-link" href="https://github.com/LoboThExile/The-Wild-Hunt" target="_blank" rel="noopener noreferrer">Repo</a>
           </div>
           <p class="project-desc">An All vs one PvP minigame. One player becomes the Prey, everyone else are Hunters.</p>
-          <p class="project-tags">McFunction · PvP</p>
+          <ul class="project-tags"><li>McFunction</li><li>PvP</li></ul>
         </article>
 
         <article class="project-item stagger-item" style="--item-i: 2;">
@@ -262,7 +265,7 @@
             <a class="project-link" href="https://github.com/LoboThExile/Pointmatch" target="_blank" rel="noopener noreferrer">Repo</a>
           </div>
           <p class="project-desc">A Minecraft Datapack: 1v1, with shop.</p>
-          <p class="project-tags">McFunction · Datapack</p>
+          <ul class="project-tags"><li>McFunction</li><li>Datapack</li></ul>
         </article>
 
         <article class="project-item stagger-item" style="--item-i: 3;">
@@ -271,7 +274,7 @@
             <a class="project-link" href="https://github.com/LoboThExile/SemestraEnterprise" target="_blank" rel="noopener noreferrer">Repo</a>
           </div>
           <p class="project-desc">Web project repository under SemestraEnterprise.</p>
-          <p class="project-tags">Web · GitHub</p>
+          <ul class="project-tags"><li>Web</li><li>GitHub</li></ul>
         </article>
       </div>
     </section>
@@ -285,6 +288,7 @@
     </footer>
   </main>
 
+  <script src="sky.js" defer></script>
   <script src="script.js"></script>
 </body>
 </html>
