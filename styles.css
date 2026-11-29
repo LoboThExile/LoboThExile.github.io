@@ -402,7 +402,7 @@ body.is-leaving {
   line-height: 1.04;
   letter-spacing: -0.04em;
   color: var(--text-primary);
-  text-shadow: 0 0 22px rgba(91, 140, 255, 0.28);
+  text-shadow: 0 0 18px rgba(91, 140, 255, 0.45), 0 0 36px rgba(91, 140, 255, 0.22);
 }
 
 /* Hero Meta (bio, typewriter, pills, social links) */
