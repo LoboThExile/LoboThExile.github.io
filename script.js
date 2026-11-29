@@ -70,8 +70,21 @@
       // Stage 3: Card surface, bio, typewriter, wavy divider, stack, and projects reveal bottom-up
       window.setTimeout(() => {
         root.classList.add('intro-stage-3');
-        startTypewriter();
         observeStaggerItems();
+
+        const heroMeta = document.querySelector('.hero-meta');
+        if (!heroMeta) {
+          window.setTimeout(startTypewriter, 500);
+          return;
+        }
+        const waitForHalfOpacity = () => {
+          if (parseFloat(getComputedStyle(heroMeta).opacity) >= 0.5) {
+            window.setTimeout(startTypewriter, 500);
+          } else {
+            requestAnimationFrame(waitForHalfOpacity);
+          }
+        };
+        requestAnimationFrame(waitForHalfOpacity);
       }, 1080);
 
       // Release will-change after choreography settles
