@@ -1,146 +1,181 @@
 /* ==========================================================================
-   sections.css — Dream Skybridge Sections, Cards, Stack, Projects & Divider
+   sections.css — Sticker Sheet Sections, Cards, Stack, Projects & Divider
    ========================================================================== */
 
-/* 1. Mono Section Prefix Tags & Header Polish */
-.section-title::before {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace);
-  font-size: 0.76em;
-  font-weight: 500;
-  color: var(--accent, #7dd3fc);
-  letter-spacing: -0.01em;
-  opacity: 0.92;
+/* 1. Card Radius Variety & Subtle Sticker Rotation */
+#about {
+  border-radius: 14px;
 }
 
-#about .section-title::before {
-  content: '~/about ';
+#stack {
+  border-radius: 20px;
 }
 
-#stack .section-title::before {
-  content: '~/stack ';
+#projects {
+  border-radius: 16px;
 }
 
-#projects .section-title::before {
-  content: '~/projects ';
+@media (prefers-reduced-motion: no-preference) {
+  #about {
+    rotate: -1.1deg;
+  }
+
+  #stack {
+    rotate: 1deg;
+  }
 }
 
-.section-badge {
-  background: var(--accent-soft, rgba(125, 211, 252, 0.14));
-  color: var(--accent, #7dd3fc);
-  border: 1px solid var(--border-control, rgba(160, 174, 214, 0.25));
-  box-shadow: 0 0 14px rgba(125, 211, 252, 0.14);
-}
-
-/* 2. Translucent Section Cards with 1px Gradient Border on Hover */
+/* 2. Section Cards (Solid Sticker Surface + Physical Press on Hover) */
 .section-card {
   position: relative;
-  background-color: var(--bg-card, rgba(20, 22, 40, 0.72));
-  border: 1px solid var(--border-subtle, rgba(160, 174, 214, 0.16));
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 10px 30px -14px rgba(4, 6, 18, 0.65);
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-sticker);
+  box-shadow: 4px 4px 0 var(--ink);
   transition:
-    border-color 0.28s var(--ease-smooth, ease),
-    box-shadow 0.32s var(--ease-smooth, ease),
-    transform 0.32s var(--ease-out-expo, ease);
-}
-
-.section-card::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    var(--accent, #7dd3fc),
-    var(--accent-2, #c4b5fd)
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s var(--ease-smooth, ease);
-}
-
-.section-card:hover::before {
-  opacity: 0.85;
+    border-color 0.16s var(--ease-smooth, ease),
+    box-shadow 0.16s var(--ease-smooth, ease),
+    transform 0.16s var(--ease-smooth, ease);
 }
 
 .section-card:hover {
-  box-shadow:
-    0 18px 40px -14px rgba(4, 6, 18, 0.78),
-    var(--glow, 0 0 24px rgba(125, 211, 252, 0.16));
+  border-color: var(--accent-2);
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .section-card:hover {
-    transform: translateY(-2px);
+    transform: translate(2px, 2px);
   }
 }
 
-/* 3. About Rows & Tech Chips */
-.about-row {
-  background-color: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-subtle, rgba(160, 174, 214, 0.16));
+.section-badge {
+  background-color: var(--accent);
+  color: var(--text-on-accent);
+  border: 2px solid var(--border-sticker);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* 3. About Rows, Inline Contact Slot & Tech Chips */
+.about-row-contact {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.contact-inline-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 8px;
+  background-color: var(--bg-pill);
+  border: 2px solid var(--border-sticker);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
   transition:
-    background-color 0.22s var(--ease-smooth, ease),
-    border-color 0.22s var(--ease-smooth, ease),
-    box-shadow 0.26s var(--ease-smooth, ease),
-    transform 0.28s var(--ease-spring, ease);
+    background-color 0.16s var(--ease-smooth, ease),
+    border-color 0.16s var(--ease-smooth, ease),
+    color 0.16s var(--ease-smooth, ease),
+    box-shadow 0.16s var(--ease-smooth, ease),
+    transform 0.16s var(--ease-smooth, ease);
 }
 
-.about-row:hover {
-  background-color: rgba(125, 211, 252, 0.07);
-  border-color: var(--accent, #7dd3fc);
-  box-shadow: var(--glow, 0 0 18px rgba(125, 211, 252, 0.16));
+.contact-inline-link:hover {
+  background-color: var(--bg-pill-hover);
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
-.row-icon {
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-subtle, rgba(160, 174, 214, 0.14));
-  color: var(--accent, #7dd3fc);
+@media (prefers-reduced-motion: no-preference) {
+  .contact-inline-link:hover {
+    transform: translate(2px, 2px);
+  }
 }
 
-.stack-label {
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace);
-}
-
-.tech-chip {
-  background-color: rgba(255, 255, 255, 0.035);
-  border: 1px solid var(--border-subtle, rgba(160, 174, 214, 0.18));
+/* 4. Project Cards & Featured Project Slot */
+.project-featured {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1.15rem;
+  border-radius: var(--radius-row);
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-sticker);
+  box-shadow: 3px 3px 0 var(--ink);
   transition:
-    background-color 0.22s var(--ease-smooth, ease),
-    border-color 0.22s var(--ease-smooth, ease),
-    box-shadow 0.26s var(--ease-smooth, ease),
-    transform 0.28s var(--ease-spring, ease);
+    border-color 0.16s var(--ease-smooth, ease),
+    background-color 0.16s var(--ease-smooth, ease),
+    box-shadow 0.16s var(--ease-smooth, ease),
+    transform 0.16s var(--ease-smooth, ease);
 }
 
-.tech-chip::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  background-color: var(--accent, #7dd3fc);
-  box-shadow: 0 0 8px var(--accent, #7dd3fc);
+@media (min-width: 720px) {
+  .project-featured {
+    grid-template-columns: minmax(260px, 1.05fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 1.35rem;
+  }
 }
 
-.stack-group-secondary .tech-chip::before {
-  background-color: var(--accent-2, #c4b5fd);
-  box-shadow: 0 0 8px var(--accent-2, #c4b5fd);
+.project-featured:hover {
+  border-color: var(--accent-2);
+  background-color: var(--bg-pill);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
-.tech-chip:hover {
-  background-color: var(--accent-soft, rgba(125, 211, 252, 0.12));
-  border-color: var(--accent, #7dd3fc);
-  box-shadow: var(--glow, 0 0 18px rgba(125, 211, 252, 0.2));
+@media (prefers-reduced-motion: no-preference) {
+  .project-featured:hover {
+    transform: translate(2px, 2px);
+  }
 }
 
-/* 4. Project Cards */
+.project-featured-media {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: 10px;
+  background-color: var(--bg-pill);
+  border: 2px dashed var(--border-sticker);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--text-secondary);
+}
+
+.project-featured-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-featured-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.featured-tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  background-color: var(--accent);
+  color: var(--text-on-accent);
+  border: 2px solid var(--border-sticker);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .projects-grid {
   counter-reset: proj;
 }
@@ -148,45 +183,19 @@
 .project-item {
   counter-increment: proj;
   position: relative;
-  background-color: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-subtle, rgba(160, 174, 214, 0.16));
-  transition:
-    border-color 0.24s var(--ease-smooth, ease),
-    background-color 0.24s var(--ease-smooth, ease),
-    box-shadow 0.28s var(--ease-smooth, ease),
-    transform 0.28s var(--ease-smooth, ease);
 }
 
 .project-item::before {
   content: counter(proj, decimal-leading-zero);
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
   letter-spacing: 0.08em;
-  color: var(--accent, #7dd3fc);
-  opacity: 0.88;
+  color: var(--text-secondary);
 }
 
-.project-item:hover {
-  border-color: var(--accent, #7dd3fc);
-  background-color: rgba(125, 211, 252, 0.05);
-  box-shadow: var(--glow, 0 0 20px rgba(125, 211, 252, 0.14));
-}
-
-.project-link {
-  min-width: 44px;
-  min-height: 44px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace);
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-control, rgba(160, 174, 214, 0.28));
-  color: var(--text-primary, #eef0ff);
-}
-
-.project-link:hover {
-  background-color: var(--accent-soft, rgba(125, 211, 252, 0.18));
-  border-color: var(--accent, #7dd3fc);
-  color: #ffffff;
-  box-shadow: 0 0 14px rgba(125, 211, 252, 0.22);
+.project-item:hover::before {
+  color: var(--accent-2);
 }
 
 .project-tags {
@@ -199,116 +208,26 @@
 }
 
 .project-tags li {
-  padding: 0.2rem 0.55rem;
+  padding: 0.22rem 0.55rem;
   border-radius: 6px;
-  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--text-secondary, #b8c2db);
-  background-color: rgba(255, 255, 255, 0.045);
-  border: 1px solid var(--border-subtle, rgba(160, 174, 214, 0.16));
+  color: var(--text-secondary);
+  background-color: var(--bg-pill);
+  border: 2px solid var(--border-sticker);
 }
 
-/* 5. Glowing Bridge-Line Divider with Lantern Nodes */
-.divider-wrap,
-.wavy-divider {
-  position: relative;
-  width: 100%;
-  height: 24px;
-  padding-block: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: visible;
-}
-
-.divider-wrap .wavy-svg,
-.wavy-divider svg {
-  display: none;
-}
-
-.divider-wrap::before,
-.wavy-divider::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  transform: translateY(-50%);
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--accent, #7dd3fc) 20%,
-    var(--accent-2, #c4b5fd) 50%,
-    var(--accent, #7dd3fc) 80%,
-    transparent 100%
-  );
-  box-shadow: 0 0 12px rgba(125, 211, 252, 0.35);
-  opacity: 0.78;
-}
-
-.divider-wrap::after,
-.wavy-divider::after {
-  content: '';
-  position: relative;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--accent-2, #c4b5fd);
-  box-shadow:
-    0 0 10px var(--accent-2, #c4b5fd),
-    calc(-1 * min(140px, 24vw)) 0 0 -1px var(--accent, #7dd3fc),
-    calc(-1 * min(140px, 24vw)) 0 10px var(--accent, #7dd3fc),
-    min(140px, 24vw) 0 0 -1px var(--accent, #7dd3fc),
-    min(140px, 24vw) 0 10px var(--accent, #7dd3fc);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .divider-wrap.reveal-up::before,
-  .wavy-divider.reveal-up::before {
-    transform: translateY(-50%) scaleX(0.65);
-    transition: transform 0.8s var(--ease-out-expo, ease);
-  }
-
-  .intro-stage-3 .divider-wrap.reveal-up::before,
-  .intro-stage-3 .wavy-divider.reveal-up::before,
-  .divider-wrap.reveal-up.is-in::before,
-  .wavy-divider.reveal-up.is-in::before {
-    transform: translateY(-50%) scaleX(1);
-  }
-
-  .divider-wrap::after,
-  .wavy-divider::after {
-    animation: bridge-lantern-pulse 4s var(--ease-sine, ease-in-out) infinite alternate;
-  }
-}
-
-@keyframes bridge-lantern-pulse {
-  from {
-    opacity: 0.72;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* Forced Colors Mode */
+/* 5. Forced Colors Mode */
 @media (forced-colors: active) {
-  .section-card::before {
-    display: none;
+  .wavy-path {
+    stroke: CanvasText;
   }
 
-  .divider-wrap::before,
-  .wavy-divider::before {
-    background: CanvasText;
-    box-shadow: none;
-  }
-
-  .divider-wrap::after,
-  .wavy-divider::after {
-    background-color: CanvasText;
-    box-shadow: none;
+  .featured-tag {
+    border: 2px solid CanvasText;
+    color: CanvasText;
+    background-color: Canvas;
   }
 }

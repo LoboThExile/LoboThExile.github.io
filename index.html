@@ -5,8 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#07080f">
-  <title>its me its lobo - lobothexile</title>
+  <title>whoami · lobothexile</title>
   <meta name="description" content="its me its lobo. Student dev, mostly backend, IoT & hardware tinkering.">
+  <link rel="canonical" href="https://whoami.752575.xyz/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://whoami.752575.xyz/">
+  <meta property="og:title" content="whoami · lobothexile">
+  <meta property="og:description" content="its me its lobo. Student dev, mostly backend, IoT & hardware tinkering.">
+  <meta property="og:image" content="https://whoami.752575.xyz/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="whoami · lobothexile">
+  <meta name="twitter:description" content="its me its lobo. Student dev, mostly backend, IoT & hardware tinkering.">
+  <meta name="twitter:image" content="https://whoami.752575.xyz/og.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230d1024'/%3E%3Cpath d='M18 46V18h6v22h12v6H18Zm20 0 6-10-5-9h6l3 5 3-5h6l-5 9 6 10h-6l-4-6-4 6h-6Z' fill='%23eef0ff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,32 +31,21 @@
       }, 4000);
     }
   </script>
-  <link rel="stylesheet" href="sky.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="sections.css">
 </head>
 <body id="top">
-  <canvas id="sky-canvas" aria-hidden="true"></canvas>
   <a class="skip-link" href="#about">Skip to content</a>
 
   <main class="page">
     <!-- Hero Section: Avatar + "its me its lobo" lockup -->
     <section class="hero-section" aria-labelledby="hero-title">
-      <div class="hero-decor" aria-hidden="true">
-        <svg class="decor-blob-top" viewBox="0 0 220 200" fill="none">
-          <path d="M168.5 12.4C198.2 26.8 214.7 64.1 206.3 97.6C197.9 131.1 164.6 160.8 128.4 173.2C92.2 185.6 53.1 180.7 28.5 156.9C3.9 133.1 -6.2 90.4 7.4 56.2C21 22 58.3 -3.7 95.8 -4.8C133.3 -5.9 138.8 -2 168.5 12.4Z" fill="currentColor"/>
-        </svg>
-        <svg class="decor-blob-bottom" viewBox="0 0 180 140" fill="none">
-          <path d="M44.2 22.8C68.5 6.4 103.4 4.1 128.8 19.7C154.2 35.3 170.1 68.8 159.4 96.2C148.7 123.6 111.4 144.9 76.2 140.4C41 135.9 7.9 105.6 3.2 74.1C-1.5 42.6 19.9 39.2 44.2 22.8Z" fill="currentColor"/>
-        </svg>
-      </div>
-
       <div class="hero-main">
         <!-- Stage 1 & 2: Avatar + Title lockup centered on load, then glides to top-left -->
         <div id="hero-identity" class="hero-identity">
           <div class="hero-avatar">
             <img
-              src="https://avatars.githubusercontent.com/u/66862740?v=4"
+              src="/avatar.webp"
               alt="lobothexile avatar"
               width="136"
               height="136"
@@ -54,7 +53,10 @@
               decoding="async"
             >
           </div>
-          <h1 id="hero-title" class="hero-title">its me its lobo</h1>
+          <div class="hero-title-group">
+            <span class="hero-prompt" aria-hidden="true">$ whoami</span>
+            <h1 id="hero-title" class="hero-title">its me its lobo</h1>
+          </div>
         </div>
 
         <!-- Stage 3: Bio, typewriter tagline, pills, and links -->
@@ -165,6 +167,15 @@
             </span>
             <span>IoT &amp; Hardware tinkering</span>
           </li>
+          <!-- TODO: Replace with your preferred contact link or handle -->
+          <li class="about-row about-row-contact stagger-item" style="--item-i: 3;">
+            <span class="about-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/>
+              </svg>
+            </span>
+            <span>say hi — <a class="contact-inline-link" href="https://discord.com/users/690499153775558719" target="_blank" rel="noopener noreferrer">Discord / contact</a></span>
+          </li>
         </ul>
       </section>
 
@@ -240,11 +251,28 @@
         <h2 id="projects-heading" class="section-title">Projects</h2>
       </div>
 
+      <!-- TODO: Featured Roblox skybridge game — replace placeholder screenshot/GIF and description -->
+      <article class="project-featured reveal-up" style="--stagger: 4;">
+        <div class="project-featured-media" role="img" aria-label="Roblox skybridge game screenshot placeholder">
+          <span class="media-placeholder-label">TODO: /skybridge-preview.gif (16:9)</span>
+        </div>
+        <div class="project-featured-body">
+          <div class="project-top">
+            <span class="featured-tag">FEATURED</span>
+            <h3 class="project-title">Roblox Skybridge Game</h3>
+            <!-- TODO: Replace href with your Roblox game URL -->
+            <a class="project-link" href="#projects" aria-label="Roblox Skybridge Game link placeholder">Play</a>
+          </div>
+          <p class="project-desc">TODO: One-line description of your Roblox skybridge game.</p>
+          <ul class="project-tags"><li>Roblox</li><li>Luau</li><li>WIP</li></ul>
+        </div>
+      </article>
+
       <div class="projects-grid">
         <article class="project-item stagger-item" style="--item-i: 0;">
           <div class="project-top">
             <h3 class="project-title">SecurityAlarmArduino</h3>
-            <a class="project-link" href="https://github.com/LoboThExile/SecurityAlarmArduino" target="_blank" rel="noopener noreferrer">Repo</a>
+            <a class="project-link" href="https://github.com/LoboThExile/SecurityAlarmArduino" target="_blank" rel="noopener noreferrer" aria-label="SecurityAlarmArduino repository">Repo</a>
           </div>
           <p class="project-desc">A Security Alarm using an arduino by using lasers to shine light towards a PhotoResistor. (For PBL)</p>
           <ul class="project-tags"><li>C++</li><li>Arduino</li><li>IoT</li></ul>
@@ -253,7 +281,7 @@
         <article class="project-item stagger-item" style="--item-i: 1;">
           <div class="project-top">
             <h3 class="project-title">The-Wild-Hunt</h3>
-            <a class="project-link" href="https://github.com/LoboThExile/The-Wild-Hunt" target="_blank" rel="noopener noreferrer">Repo</a>
+            <a class="project-link" href="https://github.com/LoboThExile/The-Wild-Hunt" target="_blank" rel="noopener noreferrer" aria-label="The-Wild-Hunt repository">Repo</a>
           </div>
           <p class="project-desc">An All vs one PvP minigame. One player becomes the Prey, everyone else are Hunters.</p>
           <ul class="project-tags"><li>McFunction</li><li>PvP</li></ul>
@@ -262,7 +290,7 @@
         <article class="project-item stagger-item" style="--item-i: 2;">
           <div class="project-top">
             <h3 class="project-title">Pointmatch</h3>
-            <a class="project-link" href="https://github.com/LoboThExile/Pointmatch" target="_blank" rel="noopener noreferrer">Repo</a>
+            <a class="project-link" href="https://github.com/LoboThExile/Pointmatch" target="_blank" rel="noopener noreferrer" aria-label="Pointmatch repository">Repo</a>
           </div>
           <p class="project-desc">A Minecraft Datapack: 1v1, with shop.</p>
           <ul class="project-tags"><li>McFunction</li><li>Datapack</li></ul>
@@ -271,8 +299,9 @@
         <article class="project-item stagger-item" style="--item-i: 3;">
           <div class="project-top">
             <h3 class="project-title">SemestraEnterprise</h3>
-            <a class="project-link" href="https://github.com/LoboThExile/SemestraEnterprise" target="_blank" rel="noopener noreferrer">Repo</a>
+            <a class="project-link" href="https://github.com/LoboThExile/SemestraEnterprise" target="_blank" rel="noopener noreferrer" aria-label="SemestraEnterprise repository">Repo</a>
           </div>
+          <!-- TODO: Write real description for SemestraEnterprise -->
           <p class="project-desc">Web project repository under SemestraEnterprise.</p>
           <ul class="project-tags"><li>Web</li><li>GitHub</li></ul>
         </article>
@@ -280,7 +309,7 @@
     </section>
 
     <footer class="site-footer reveal-up" style="--stagger: 5;">
-      <span>lobothexile · 752575.xyz</span>
+      <span>lobothexile · <a class="footer-link" href="https://752575.xyz/" target="_blank" rel="noopener noreferrer">752575.xyz</a></span>
       <div class="footer-links">
         <a class="footer-link" href="https://github.com/LoboThExile?tab=repositories" target="_blank" rel="noopener noreferrer">All repos</a>
         <a class="footer-link" href="#top">Back to top</a>
@@ -288,7 +317,6 @@
     </footer>
   </main>
 
-  <script src="sky.js" defer></script>
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
